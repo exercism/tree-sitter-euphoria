@@ -1,0 +1,190 @@
+================================================================================
+If elsif else
+================================================================================
+
+if length(s) = 0 then
+    return "Fine."
+elsif s[$] = '?' then
+    return "Sure."
+else
+    return "Whatever."
+end if
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (if_statement
+    (binary_expression
+      (call
+        (identifier)
+        (argument_list
+          (identifier)))
+      (integer))
+    (block
+      (return_statement
+        (string
+          (string_content))))
+    (elsif_clause
+      (binary_expression
+        (subscript_expression
+          (identifier)
+          (index
+            (dollar)))
+        (character
+          (character_content)))
+      (block
+        (return_statement
+          (string
+            (string_content)))))
+    (else_clause
+      (block
+        (return_statement
+          (string
+            (string_content)))))))
+
+================================================================================
+For with step
+================================================================================
+
+for i = length(s) to 1 by -1 do
+    if i = 3 then exit end if
+    continue
+end for
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (for_statement
+    (identifier)
+    (call
+      (identifier)
+      (argument_list
+        (identifier)))
+    (integer)
+    (unary_expression
+      (integer))
+    (block
+      (if_statement
+        (binary_expression
+          (identifier)
+          (integer))
+        (block
+          (exit_statement)))
+      (continue_statement))))
+
+================================================================================
+While with entry
+================================================================================
+
+while n > 0 with entry do
+    n -= 1
+entry
+    n = f(n)
+end while
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (while_statement
+    (binary_expression
+      (identifier)
+      (integer))
+    (block
+      (assignment_statement
+        (lvalue
+          (identifier))
+        (integer))
+      (entry_statement)
+      (assignment_statement
+        (lvalue
+          (identifier))
+        (call
+          (identifier)
+          (argument_list
+            (identifier)))))))
+
+================================================================================
+Loop until
+================================================================================
+
+loop do
+    n += 1
+    until n > 10
+end loop
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (loop_statement
+    (block
+      (assignment_statement
+        (lvalue
+          (identifier))
+        (integer)))
+    (binary_expression
+      (identifier)
+      (integer))))
+
+================================================================================
+Switch with fallthru
+================================================================================
+
+switch compare(number, sum) with fallthru do
+    case -1 then return "abundant"
+    case 1, 2 then
+        break
+    case else return "perfect"
+end switch
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (switch_statement
+    (call
+      (identifier)
+      (argument_list
+        (identifier)
+        (identifier)))
+    (case_clause
+      (unary_expression
+        (integer))
+      (block
+        (return_statement
+          (string
+            (string_content)))))
+    (case_clause
+      (integer)
+      (integer)
+      (block
+        (break_statement)))
+    (case_clause
+      (block
+        (return_statement
+          (string
+            (string_content)))))))
+
+================================================================================
+Ifdef
+================================================================================
+
+ifdef WINDOWS then
+    constant SEP = '\\'
+elsedef
+    constant SEP = '/'
+end ifdef
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (ifdef_statement
+    (identifier)
+    (constant_declaration
+      (constant_declarator
+        (identifier)
+        (character
+          (escape_sequence))))
+    (constant_declaration
+      (constant_declarator
+        (identifier)
+        (character
+          (character_content))))))

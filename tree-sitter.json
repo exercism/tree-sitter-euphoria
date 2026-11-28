@@ -1,0 +1,43 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "euphoria",
+      "camelcase": "Euphoria",
+      "title": "Euphoria",
+      "scope": "source.euphoria",
+      "file-types": [
+        "ex",
+        "e",
+        "exw",
+        "ew"
+      ],
+      "injection-regex": "^euphoria$",
+      "class-name": "TreeSitterEuphoria",
+      "highlights": "queries/highlights.scm",
+      "locals": "queries/locals.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for Euphoria, used by Exercism's representer",
+    "authors": [
+      {
+        "name": "Exercism"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/exercism/tree-sitter-euphoria"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
+  }
+}

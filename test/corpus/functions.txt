@@ -1,0 +1,162 @@
+================================================================================
+Public function with parameters
+================================================================================
+
+public function create(integer hours, integer minutes)
+  integer total_minutes = mod(hours * 60 + minutes, 1440)
+
+  return {total_minutes}
+end function
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    (scope)
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (identifier))
+      (parameter
+        (identifier)
+        (identifier)))
+    (block
+      (variable_declaration
+        (identifier)
+        (variable_declarator
+          (identifier)
+          (call
+            (identifier)
+            (argument_list
+              (binary_expression
+                (binary_expression
+                  (identifier)
+                  (integer))
+                (identifier))
+              (integer)))))
+      (return_statement
+        (sequence
+          (identifier))))))
+
+================================================================================
+Default parameter
+================================================================================
+
+global function two_fer(sequence name = "you")
+    return "One for " & name & ", one for me."
+end function
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    (scope)
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (identifier)
+        (string
+          (string_content))))
+    (block
+      (return_statement
+        (binary_expression
+          (binary_expression
+            (string
+              (string_content))
+            (identifier))
+          (string
+            (string_content)))))))
+
+================================================================================
+Procedure
+================================================================================
+
+procedure show(object x)
+    ? x
+    puts(1, "done\n")
+end procedure
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (procedure_definition
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (identifier)))
+    (block
+      (print_statement
+        (identifier))
+      (call_statement
+        (call
+          (identifier)
+          (argument_list
+            (integer)
+            (string
+              (string_content)
+              (escape_sequence))))))))
+
+================================================================================
+Type definition
+================================================================================
+
+type positive_integer(atom number)
+    return integer(number) and number > 0
+end type
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_definition
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (identifier)))
+    (block
+      (return_statement
+        (binary_expression
+          (call
+            (identifier)
+            (argument_list
+              (identifier)))
+          (binary_expression
+            (identifier)
+            (integer)))))))
+
+================================================================================
+Routine id and namespaced call
+================================================================================
+
+constant PHONE = re:new(`1?[2-9]\d\d`)
+x = call_func(routine_id("filt"), {1, 2})
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (constant_declaration
+    (constant_declarator
+      (identifier)
+      (call
+        (qualified_identifier
+          (identifier)
+          (identifier))
+        (argument_list
+          (raw_string)))))
+  (assignment_statement
+    (lvalue
+      (identifier))
+    (call
+      (identifier)
+      (argument_list
+        (call
+          (identifier)
+          (argument_list
+            (string
+              (string_content))))
+        (sequence
+          (integer)
+          (integer))))))

@@ -1,0 +1,119 @@
+================================================================================
+Variable declarations
+================================================================================
+
+integer a, b = 2
+sequence s = {}
+map:map m = map:new()
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (variable_declarator
+      (identifier))
+    (variable_declarator
+      (identifier)
+      (integer)))
+  (variable_declaration
+    (identifier)
+    (variable_declarator
+      (identifier)
+      (sequence)))
+  (variable_declaration
+    (qualified_identifier
+      (identifier)
+      (identifier))
+    (variable_declarator
+      (identifier)
+      (call
+        (qualified_identifier
+          (identifier)
+          (identifier))
+        (argument_list)))))
+
+================================================================================
+Constants
+================================================================================
+
+global constant KILO = 1000,
+    MEGA = KILO * 1000
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (constant_declaration
+    (scope)
+    (constant_declarator
+      (identifier)
+      (integer))
+    (constant_declarator
+      (identifier)
+      (binary_expression
+        (identifier)
+        (integer)))))
+
+================================================================================
+Enums
+================================================================================
+
+enum FALSE = 0, TRUE
+public enum by 2 A, B, C
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (enum_declaration
+    (enum_member
+      (identifier)
+      (integer))
+    (enum_member
+      (identifier)))
+  (enum_declaration
+    (scope)
+    (integer)
+    (enum_member
+      (identifier))
+    (enum_member
+      (identifier))
+    (enum_member
+      (identifier))))
+
+================================================================================
+Assignments
+================================================================================
+
+s[1][2] = 3
+s[2..$] &= "x"
+total += 1
+{a, ?, c} = indexes
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment_statement
+    (lvalue
+      (identifier)
+      (index
+        (integer))
+      (index
+        (integer)))
+    (integer))
+  (assignment_statement
+    (lvalue
+      (identifier)
+      (slice
+        (integer)
+        (dollar)))
+    (string
+      (string_content)))
+  (assignment_statement
+    (lvalue
+      (identifier))
+    (integer))
+  (multiple_assignment
+    (identifier)
+    (placeholder)
+    (identifier)
+    (identifier)))

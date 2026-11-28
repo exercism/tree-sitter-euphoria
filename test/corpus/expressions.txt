@@ -1,0 +1,119 @@
+================================================================================
+Operator precedence
+================================================================================
+
+x = a + b * c & d = e and not f or g
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment_statement
+    (lvalue
+      (identifier))
+    (binary_expression
+      (binary_expression
+        (binary_expression
+          (binary_expression
+            (binary_expression
+              (identifier)
+              (binary_expression
+                (identifier)
+                (identifier)))
+            (identifier))
+          (identifier))
+        (unary_expression
+          (identifier)))
+      (identifier))))
+
+================================================================================
+Subscripts and slices
+================================================================================
+
+x = s[1][2..$-1]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment_statement
+    (lvalue
+      (identifier))
+    (slice_expression
+      (subscript_expression
+        (identifier)
+        (index
+          (integer)))
+      (slice
+        (integer)
+        (binary_expression
+          (dollar)
+          (integer))))))
+
+================================================================================
+Numbers
+================================================================================
+
+x = {1, 1_000, 3.14, 1e10, #FF, 0x1F, 0b101, -.5}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment_statement
+    (lvalue
+      (identifier))
+    (sequence
+      (integer)
+      (integer)
+      (float)
+      (float)
+      (integer)
+      (integer)
+      (integer)
+      (unary_expression
+        (float)))))
+
+================================================================================
+Strings and characters
+================================================================================
+
+x = {"a\tb\"c", 'x', '\n', `raw\d`, """multi
+line"""}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment_statement
+    (lvalue
+      (identifier))
+    (sequence
+      (string
+        (string_content)
+        (escape_sequence)
+        (string_content)
+        (escape_sequence)
+        (string_content))
+      (character
+        (character_content))
+      (character
+        (escape_sequence))
+      (raw_string)
+      (raw_string))))
+
+================================================================================
+Comments
+================================================================================
+
+-- line comment
+/* block
+   comment */
+x = 1 -- trailing
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (comment)
+  (assignment_statement
+    (lvalue
+      (identifier))
+    (integer))
+  (comment))
